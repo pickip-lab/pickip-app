@@ -4,7 +4,7 @@ PICKIP iOS·Android 앱입니다. Expo SDK 58, React Native, TypeScript, Expo Ro
 
 ## 로컬 실행
 
-Node.js 24 LTS가 필요합니다. `.env.example`을 참고해 `.env`를 만들고 `EXPO_PUBLIC_API_BASE_URL`에 실행 중인 백엔드 주소를 설정합니다. 실제 기기는 개발 컴퓨터와 같은 네트워크에 연결하고 `localhost` 대신 컴퓨터의 LAN IP를 사용합니다. 운영 빌드에는 공개 HTTPS API 주소를 사용합니다. `EXPO_PUBLIC_` 변수에는 비밀키를 넣지 않습니다.
+Node.js 24 LTS가 필요합니다. `.env.example`을 참고해 `.env`를 만들고 `EXPO_PUBLIC_API_BASE_URL`에 앱이 접근할 수 있는 HTTPS 백엔드 주소를 설정합니다. 로컬 백엔드를 사용할 때는 HTTPS 터널로 노출하고 카카오·플랫폼 callback 주소에도 같은 공개 호스트를 사용합니다. 실제 기기에서 `localhost`는 휴대폰 자신을 가리킵니다. `EXPO_PUBLIC_` 변수에는 비밀키를 넣지 않습니다.
 
 ```bash
 npm ci
@@ -12,6 +12,20 @@ npm start
 ```
 
 카카오 로그인과 플랫폼 연결의 복귀 주소는 각각 `pickip://auth/callback`, `pickip://platform/callback`입니다. 고정 scheme이 필요한 인증 흐름은 Expo Go 대신 개발 빌드 또는 배포 빌드에서 테스트해야 합니다. 백엔드의 카카오·Slack 등 OAuth 설정과 공개 callback 주소도 필요합니다.
+
+## iOS·Android 개발 빌드
+
+`eas.json`에 개발·미리보기·운영 프로필을 준비했습니다. Expo 계정으로 로그인하고 이 프로젝트를 EAS에 연결한 다음, 각 환경의 `EXPO_PUBLIC_API_BASE_URL`을 등록해야 합니다. 앱을 설치할 iOS 기기에는 Apple 개발자 계정 및 기기 등록이 필요할 수 있습니다.
+
+```bash
+npx eas-cli login
+npx eas-cli init
+npx eas-cli build --profile development --platform android
+npx eas-cli build --profile development --platform ios
+npm run start:dev
+```
+
+개발 빌드에서 카카오 로그인과 플랫폼 연결의 복귀 주소를 실제로 확인합니다. 배포 전에는 운영 HTTPS API 주소, 카카오·플랫폼 OAuth callback, 앱 서명·스토어 계정, 실기기 검증을 마쳐야 합니다.
 
 ## 기능
 
