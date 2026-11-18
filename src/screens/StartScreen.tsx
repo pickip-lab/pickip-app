@@ -10,7 +10,7 @@ export function StartScreen() {
         <Image source={pickipIcon} style={styles.icon} accessibilityLabel="PICKIP 로고" />
         <Text style={styles.tagline}>Pick it, Keep it.</Text>
         <Text style={styles.title}>PICKIP</Text>
-        <Text style={styles.description}>중요한 메시지를 한곳에 보관하는 공간을 준비하고 있습니다.</Text>
+        <Text style={styles.description}>중요한 메시지를 한곳에.</Text>
       </View>
     </SafeAreaView>
   )

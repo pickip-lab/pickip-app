@@ -3,10 +3,24 @@
     "name": "PICKIP",
     "slug": "pickip-app",
     "version": "0.1.0",
+    "platforms": ["ios", "android"],
+    "experiments": { "typedRoutes": true },
     "orientation": "portrait",
     "icon": "./src/shared/assets/pickip-icon.png",
     "scheme": "pickip",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.pickiplab.pickip",
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "com.pickiplab.pickip",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./src/shared/assets/pickip-icon.png",
+        "backgroundColor": "#0B0A11"
+      }
+    },
     "plugins": [
       "expo-router",
       [
@@ -16,7 +30,9 @@
           "image": "./src/shared/assets/pickip-icon.png",
           "imageWidth": 120
         }
-      ]
+      ],
+      "expo-secure-store",
+      "expo-web-browser"
     ]
   }
 }
