@@ -10,12 +10,10 @@
     "scheme": "pickip",
     "userInterfaceStyle": "light",
     "ios": {
-      "bundleIdentifier": "com.pickiplab.pickip",
-      "buildNumber": "1"
+      "bundleIdentifier": "com.pickiplab.pickip"
     },
     "android": {
       "package": "com.pickiplab.pickip",
-      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./src/shared/assets/pickip-icon.png",
         "backgroundColor": "#0B0A11"
@@ -33,6 +31,12 @@
       ],
       "expo-secure-store",
       "expo-web-browser"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "6929c386-e3f8-4f5b-a420-a5e111758813"
+      }
+    },
+    "owner": "fiat_lux_hyeon"
   }
 }
