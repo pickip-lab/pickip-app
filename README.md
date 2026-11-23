@@ -15,15 +15,16 @@ npm start
 
 ## iOS·Android 개발 빌드
 
-`eas.json`에 개발·미리보기·운영 프로필을 준비했습니다. Expo 계정으로 로그인하고 이 프로젝트를 EAS에 연결한 다음, 각 환경의 `EXPO_PUBLIC_API_BASE_URL`을 등록해야 합니다. 앱을 설치할 iOS 기기에는 Apple 개발자 계정 및 기기 등록이 필요할 수 있습니다.
+`eas.json`에 개발·iOS 시뮬레이터·미리보기·운영 프로필을 준비했습니다. EAS 프로젝트는 [@fiat_lux_hyeon/pickip-app](https://expo.dev/accounts/fiat_lux_hyeon/projects/pickip-app)에 연결돼 있고, 개발·미리보기·운영 환경의 `EXPO_PUBLIC_API_BASE_URL`은 공개 API 주소로 등록돼 있습니다. 새 개발 환경에서는 Expo 계정으로 로그인합니다.
 
 ```bash
 npx eas-cli login
-npx eas-cli init
 npx eas-cli build --profile development --platform android
-npx eas-cli build --profile development --platform ios
+npx eas-cli build --profile development-simulator --platform ios
 npm run start:dev
 ```
+
+Android 개발 빌드는 에뮬레이터에서 `npx eas-cli build:run --platform android --latest`로 설치합니다. 개발 빌드는 `npm run start:dev`로 실행한 Metro 서버가 필요합니다. 서버 없이 시작 화면과 인증 흐름을 확인하려면 `npx eas-cli build --profile preview --platform android`로 미리보기 빌드를 만들고 설치합니다. iOS 시뮬레이터에는 `development-simulator` 빌드와 Mac의 Xcode가 필요합니다. iOS 실기기에서는 기존 `development` 프로필을 사용하고, Apple 개발자 계정과 기기 등록이 필요할 수 있습니다.
 
 개발 빌드에서 카카오 로그인과 플랫폼 연결의 복귀 주소를 실제로 확인합니다. 배포 전에는 운영 HTTPS API 주소, 카카오·플랫폼 OAuth callback, 앱 서명·스토어 계정, 실기기 검증을 마쳐야 합니다.
 
