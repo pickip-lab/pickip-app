@@ -24,7 +24,7 @@ npx eas-cli build --profile development-simulator --platform ios
 npm run start:dev
 ```
 
-Android 빌드가 끝나면 에뮬레이터에서 `npx eas-cli build:run --platform android --latest`로 설치합니다. iOS 시뮬레이터에는 `development-simulator` 빌드와 Mac의 Xcode가 필요합니다. iOS 실기기에서는 기존 `development` 프로필을 사용하고, Apple 개발자 계정과 기기 등록이 필요할 수 있습니다.
+Android 개발 빌드는 에뮬레이터에서 `npx eas-cli build:run --platform android --latest`로 설치합니다. 개발 빌드는 `npm run start:dev`로 실행한 Metro 서버가 필요합니다. 서버 없이 시작 화면과 인증 흐름을 확인하려면 `npx eas-cli build --profile preview --platform android`로 미리보기 빌드를 만들고 설치합니다. iOS 시뮬레이터에는 `development-simulator` 빌드와 Mac의 Xcode가 필요합니다. iOS 실기기에서는 기존 `development` 프로필을 사용하고, Apple 개발자 계정과 기기 등록이 필요할 수 있습니다.
 
 개발 빌드에서 카카오 로그인과 플랫폼 연결의 복귀 주소를 실제로 확인합니다. 배포 전에는 운영 HTTPS API 주소, 카카오·플랫폼 OAuth callback, 앱 서명·스토어 계정, 실기기 검증을 마쳐야 합니다.
 
