@@ -1,4 +1,4 @@
-import { router } from 'expo-router'
+import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -9,6 +9,7 @@ import { color } from '../shared/ui/theme'
 
 const icon = require('../shared/assets/pickip-icon.png')
 export default function Login() {
+  const router = useRouter()
   const status = useSessionStatus()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
