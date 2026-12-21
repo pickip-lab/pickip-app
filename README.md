@@ -49,3 +49,5 @@ CI는 위 검사를 PR마다 실행합니다. JavaScript 번들 생성은 네이
 ## 폴더
 
 `src/app`에는 Expo Router 경로, `src/features`에는 기능별 API와 인증 상태, `src/shared`에는 공통 API·UI·도구, `src/screens`에는 시작 화면을 둡니다. 디자인 원본은 `pickip-design` 저장소에 있습니다.
+
+Android APK 로컬 빌드와 직접 배포는 [배포 문서](docs/android-apk-release.md)에서 관리합니다.
